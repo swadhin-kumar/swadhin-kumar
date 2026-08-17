@@ -1,0 +1,11 @@
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Maven
+spring-demo/target/
+
+# OS
+.DS_Store
+Thumbs.db

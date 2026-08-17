@@ -1,0 +1,25 @@
+resilience4j:
+  circuitbreaker:
+    instances:
+      remoteService:
+        # Look at the last 3 calls...
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 3
+        minimum-number-of-calls: 3
+        # ...and open only if 100% of them failed (mirrors the original
+        # demo's "3 failures in a row" rule; Resilience4j itself supports
+        # partial thresholds too, e.g. 50 = open at a 50% failure rate).
+        failure-rate-threshold: 100
+        # Same idea as CircuitBreaker.java's openTimeoutMillis = 5000.
+        wait-duration-in-open-state: 5s
+        # After the wait, automatically flip to HALF_OPEN on its own
+        # (the plain-Java version instead re-checks the clock lazily on
+        # the next call - both approaches are common in real breakers).
+        automatic-transition-from-open-to-half-open-enabled: true
+        # While HALF_OPEN, allow exactly 1 probe call through.
+        permitted-number-of-calls-in-half-open-state: 1
+
+logging:
+  level:
+    root: WARN
+    com.example.breakerdemo: INFO
